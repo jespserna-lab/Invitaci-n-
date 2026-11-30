@@ -38,7 +38,6 @@
       position: relative;
     }
 
-    /* Tipografía estilo Logo Rick y Morty */
     .font-rm-logo {
       font-family: 'Creepster', 'Fredoka', cursive;
       letter-spacing: 0.05em;
@@ -48,7 +47,6 @@
       font-family: 'Fredoka', 'Comic Neue', sans-serif;
     }
 
-    /* Fondo espacial profundo con nebulosas verde tóxico y morado cósmico */
     .cosmos-bg {
       position: fixed;
       inset: 0;
@@ -62,7 +60,6 @@
         linear-gradient(180deg, #070b14 0%, #0a1020 55%, #070b14 100%);
     }
 
-    /* Canvas de estrellas parpadeantes y partículas de portal */
     #spaceCanvas {
       position: fixed;
       inset: 0;
@@ -70,7 +67,6 @@
       pointer-events: none;
     }
 
-    /* Título estilo logotipo Rick y Morty: cian eléctrico + contorno negro grueso + resplandor radiactivo */
     .rm-logo-title {
       font-family: 'Creepster', 'Fredoka', cursive;
       color: var(--electric-cyan);
@@ -94,7 +90,6 @@
         0 0 12px rgba(118, 255, 3, 0.65);
     }
 
-    /* Tarjeta estilo consola de nave espacial / gadget interdimensional */
     .spaceship-console {
       background: linear-gradient(165deg, #131c31 0%, #0b1120 100%);
       border: 4px solid var(--ink-black);
@@ -112,7 +107,6 @@
         0 0 36px rgba(255, 214, 10, 0.18);
     }
 
-    /* Remaches metálicos en las 4 esquinas */
     .rivet {
       position: absolute;
       width: 12px;
@@ -129,7 +123,6 @@
     .rivet-bl { bottom: 10px; left: 10px; }
     .rivet-br { bottom: 10px; right: 10px; }
 
-    /* Animaciones de portal giratorio */
     @keyframes spinPortal {
       0% { transform: rotate(0deg) scale(1); }
       50% { transform: rotate(180deg) scale(1.04); }
@@ -146,17 +139,11 @@
       transform-origin: center;
     }
 
-    .portal-vortex-fast {
-      animation: spinPortal 6s linear infinite;
-      transform-origin: center;
-    }
-
     .acid-bubble {
       animation: pulseBubble 2.4s ease-in-out infinite;
       transform-origin: center;
     }
 
-    /* Botón principal verde portal */
     .btn-portal-primary {
       background: linear-gradient(180deg, #88e619 0%, #39ff14 100%);
       color: #031201;
@@ -179,7 +166,6 @@
       box-shadow: 2px 2px 0px #000000;
     }
 
-    /* Botón NO con efecto de teletransporte */
     .btn-no-teleport {
       background: linear-gradient(180deg, #9d4edd 0%, #7b2cbf 100%);
       color: #ffffff;
@@ -202,7 +188,6 @@
       animation: portalWarpOutIn 0.36s ease-out;
     }
 
-    /* Botones secundarios (mailto / WhatsApp) */
     .btn-morty-secondary {
       background-color: var(--morty-yellow);
       color: #000000;
@@ -217,11 +202,6 @@
     .btn-morty-secondary:hover {
       transform: translate(-1px, -1px);
       box-shadow: 5px 5px 0px #000000;
-    }
-
-    .btn-morty-secondary:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #000000;
     }
 
     .btn-cyan-secondary {
@@ -239,7 +219,6 @@
       transform: translate(-1px, -1px);
     }
 
-    /* Tarjetas seleccionables estilo Gadget Interdimensional */
     .gadget-card {
       background-color: var(--console-panel);
       border: 3px solid #000000;
@@ -266,7 +245,6 @@
       color: #000000;
     }
 
-    /* Inputs estilo consola */
     .console-field {
       background-color: #070b14;
       border: 3px solid #000000;
@@ -287,7 +265,6 @@
       box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.3);
     }
 
-    /* Medidor de Caos */
     input[type="range"].chaos-meter {
       -webkit-appearance: none;
       appearance: none;
@@ -321,7 +298,6 @@
       cursor: pointer;
     }
 
-    /* Pase de Abordaje Interdimensional del Consejo de Ricks */
     .council-pass {
       background: linear-gradient(155deg, #10192d 0%, #090e1a 100%);
       border: 4px solid #000000;
@@ -349,7 +325,6 @@
     .pass-cut-line::before { left: -28px; }
     .pass-cut-line::after { right: -28px; }
 
-    /* Transición entre pasos */
     .step-enter {
       animation: dimensionShift 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -359,7 +334,6 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Explosión de portales / partículas verdes */
     .portal-burst-dot {
       position: fixed;
       pointer-events: none;
@@ -377,13 +351,12 @@
 </head>
 <body class="flex items-center justify-center p-3 sm:p-5">
 
-  <!-- Fondo Espacial y Canvas de Estrellas -->
   <div class="cosmos-bg"></div>
   <canvas id="spaceCanvas"></canvas>
 
   <main class="w-full max-w-xl relative z-10 my-2">
 
-    <!-- Barra Superior de Nave Espacial: Etiqueta Dimensión + Control de Audio Sci-Fi -->
+    <!-- Barra Superior de Nave Espacial -->
     <div class="flex items-center justify-between gap-2 bg-[#0b1120] border-[3px] border-black rounded-2xl px-3.5 py-2 mb-3 shadow-[4px_4px_0px_#39ff14]">
       <div class="flex items-center gap-2">
         <span class="w-3 h-3 rounded-full bg-[#39ff14] border-2 border-black animate-pulse"></span>
@@ -392,7 +365,6 @@
         </span>
       </div>
 
-      <!-- Botón para mutear / activar efectos de sonido retro sci-fi -->
       <button
         id="audioToggleBtn"
         type="button"
@@ -414,7 +386,7 @@
       </button>
     </div>
 
-    <!-- Barra de progreso de fases (visible en pasos 2 a 5) -->
+    <!-- Barra de progreso de fases -->
     <div id="phaseProgressBar" class="hidden flex items-center justify-between bg-[#0b1120] border-[3px] border-black rounded-xl px-3.5 py-2 mb-3 shadow-[4px_4px_0px_#000]">
       <span id="phaseLabel" class="text-xs font-bold text-[#ffd60a]">FASE 02 DE 05</span>
       <div class="flex items-center gap-1.5" id="phaseSegments">
@@ -426,15 +398,14 @@
       <span class="text-[11px] font-bold text-[#00e5ff]">NAVE LISTA</span>
     </div>
 
-    <!-- Consola Principal de la Nave Espacial -->
+    <!-- Consola Principal -->
     <div id="mainConsole" class="spaceship-console p-5 sm:p-7 overflow-hidden">
-      <!-- Remaches metálicos en las 4 esquinas -->
       <span class="rivet rivet-tl"></span>
       <span class="rivet rivet-tr"></span>
       <span class="rivet rivet-bl"></span>
       <span class="rivet rivet-br"></span>
 
-      <!-- ==================== PASO 1: PORTADA CON RICK, MORTY Y GRAN PORTAL ==================== -->
+      <!-- ==================== PASO 1 ==================== -->
       <section id="step-1" class="step-enter relative">
         <div class="text-center mb-3">
           <span class="inline-block bg-[#7b2cbf] text-white text-[11px] font-bold px-3 py-0.5 rounded-full border-2 border-black shadow-[2px_2px_0px_#000] mb-2">
@@ -445,7 +416,6 @@
           </h1>
         </div>
 
-        <!-- Gran escena SVG: Portal giratorio + Rick con pistola de portales y baba verde + Morty nervioso -->
         <div class="relative w-full max-w-md mx-auto my-2 flex items-center justify-center">
           <svg viewBox="0 0 420 250" class="w-full h-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]">
             <defs>
@@ -457,7 +427,6 @@
               </radialGradient>
             </defs>
 
-            <!-- Gran Portal Interdimensional en el centro-fondo -->
             <g class="portal-vortex">
               <ellipse cx="210" cy="122" rx="112" ry="106" fill="url(#giantPortalGrad)" stroke="#000000" stroke-width="5" />
               <path d="M210,28 C264,28 304,68 302,120 C300,170 258,208 206,206 C158,204 122,166 124,120 C126,78 162,46 206,48 C244,50 274,80 272,118 C270,152 242,176 208,174 C180,172 160,150 162,120 C164,96 184,78 208,80"
@@ -466,90 +435,67 @@
                     fill="none" stroke="#e4ffb8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="22 14" />
             </g>
 
-            <!-- Burbujas de fluido verde ácido flotando -->
             <circle class="acid-bubble" cx="92" cy="54" r="9" fill="#39ff14" stroke="#000" stroke-width="2.5" />
             <circle class="acid-bubble" cx="332" cy="48" r="11" fill="#88e619" stroke="#000" stroke-width="2.5" style="animation-delay:0.6s" />
             <circle class="acid-bubble" cx="344" cy="186" r="8" fill="#39ff14" stroke="#000" stroke-width="2.5" style="animation-delay:1.1s" />
             <circle class="acid-bubble" cx="84" cy="188" r="7" fill="#88e619" stroke="#000" stroke-width="2.5" style="animation-delay:1.5s" />
 
-            <!-- ===== RICK SÁNCHEZ (Izquierda) ===== -->
+            <!-- RICK SÁNCHEZ -->
             <g transform="translate(26, 22)">
-              <!-- Pelo azul puntiagudo icónico -->
               <polygon points="82,4 64,34 28,20 44,54 12,72 44,86 30,118 62,106 82,134 102,106 134,118 120,86 152,72 120,54 136,20 100,34"
                        fill="#9be7ff" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
-              <!-- Bata blanca de laboratorio y camisa azul -->
               <path d="M40,224 L50,126 L114,126 L124,224 Z" fill="#ffffff" stroke="#000000" stroke-width="4"/>
               <polygon points="68,126 96,126 90,224 74,224" fill="#00e5ff" stroke="#000000" stroke-width="3"/>
-              <!-- Solapas de bata -->
               <polygon points="56,126 68,126 62,166 48,154" fill="#e2e8f0" stroke="#000000" stroke-width="3"/>
               <polygon points="108,126 96,126 102,166 116,154" fill="#e2e8f0" stroke="#000000" stroke-width="3"/>
-              <!-- Cabeza alargada -->
               <rect x="54" y="42" width="56" height="86" rx="26" fill="#e5c8b0" stroke="#000000" stroke-width="4"/>
-              <!-- Orejas -->
               <circle cx="52" cy="86" r="7" fill="#e5c8b0" stroke="#000000" stroke-width="3"/>
               <circle cx="112" cy="86" r="7" fill="#e5c8b0" stroke="#000000" stroke-width="3"/>
-              <!-- Uniceja azul claro -->
               <path d="M58,68 Q82,61 106,68" fill="none" stroke="#9be7ff" stroke-width="7" stroke-linecap="round"/>
               <path d="M58,68 Q82,61 106,68" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Ojos con pupilas garabateadas estilo R&M -->
               <circle cx="70" cy="80" r="12" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
               <circle cx="94" cy="80" r="12" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
               <path d="M67,80 L73,80 M70,77 L70,83 M68,78 L72,82" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
               <path d="M91,80 L97,80 M94,77 L94,83 M92,78 L96,82" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Ojeras -->
               <path d="M60,94 Q70,98 80,94" fill="none" stroke="#000000" stroke-width="2"/>
               <path d="M84,94 Q94,98 104,94" fill="none" stroke="#000000" stroke-width="2"/>
-              <!-- Nariz larga -->
               <path d="M82,84 L77,98 L86,99" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
-              <!-- Boca y baba verde en la barbilla -->
               <path d="M64,110 Q82,105 100,110" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
               <path d="M62,107 L62,113" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
               <path d="M102,107 L102,113" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
               <path d="M87,109 Q89,122 93,120 Q97,118 95,109 Z" fill="#39ff14" stroke="#000000" stroke-width="2.5"/>
 
-              <!-- Brazo sosteniendo la Pistola de Portales -->
               <path d="M112,144 L146,154 L142,172 L108,162 Z" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
               <circle cx="146" cy="162" r="9" fill="#e5c8b0" stroke="#000000" stroke-width="3"/>
-              <!-- Pistola de Portales con bulbo de fluido verde -->
               <g transform="translate(136, 128)">
                 <rect x="20" y="0" width="16" height="18" rx="6" fill="#39ff14" stroke="#000000" stroke-width="3"/>
                 <rect x="4" y="16" width="48" height="18" rx="5" fill="#ffffff" stroke="#000000" stroke-width="3"/>
                 <circle cx="52" cy="21" r="3.5" fill="#39ff14" stroke="#000000" stroke-width="2"/>
                 <circle cx="52" cy="29" r="3.5" fill="#39ff14" stroke="#000000" stroke-width="2"/>
-                <!-- Destello del cañón -->
                 <circle cx="64" cy="25" r="7" fill="#39ff14" opacity="0.85" />
               </g>
             </g>
 
-            <!-- ===== MORTY SMITH (Derecha, expresión nerviosa) ===== -->
+            <!-- MORTY SMITH -->
             <g transform="translate(248, 56)">
-              <!-- Playera amarilla icónica -->
               <path d="M26,190 L36,118 L108,118 L118,190 Z" fill="#ffd60a" stroke="#000000" stroke-width="4"/>
-              <!-- Cabello castaño esponjado -->
               <path d="M30,78 C22,38 48,14 72,14 C96,14 122,38 114,78 C110,98 34,98 30,78 Z"
                     fill="#7c4a27" stroke="#000000" stroke-width="4"/>
-              <!-- Cabeza redonda -->
               <circle cx="72" cy="78" r="38" fill="#f0d5be" stroke="#000000" stroke-width="4"/>
-              <!-- Orejas -->
               <circle cx="33" cy="80" r="6" fill="#f0d5be" stroke="#000000" stroke-width="3"/>
               <circle cx="111" cy="80" r="6" fill="#f0d5be" stroke="#000000" stroke-width="3"/>
-              <!-- Cejas levantadas nerviosas -->
               <path d="M46,60 L63,54" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
               <path d="M98,60 L81,54" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Ojos grandes nerviosos -->
               <circle cx="58" cy="73" r="12" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
               <circle cx="86" cy="73" r="12" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
               <path d="M55,73 L61,73 M58,70 L58,76" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
               <path d="M83,73 L89,73 M86,70 L86,76" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Gotita de sudor nervioso -->
               <path d="M102,54 Q107,63 102,66 Q97,63 102,54 Z" fill="#00e5ff" stroke="#000000" stroke-width="2"/>
-              <!-- Boca ondulada clásica de Morty -->
               <path d="M60,97 Q66,91 72,97 Q78,103 84,97" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
             </g>
           </svg>
         </div>
 
-        <!-- Caja de pregunta principal -->
         <div class="bg-[#070b14] border-[3.5px] border-black rounded-2xl p-4 text-center mb-4 shadow-[4px_4px_0px_#000]">
           <h2 class="font-comic text-2xl sm:text-3xl font-bold text-[#ffd60a] leading-tight">
             ¿Quieres salir conmigo a una aventura en la Dimensión C-137?
@@ -559,7 +505,6 @@
           </p>
         </div>
 
-        <!-- Botones: ¡SÍ, VAMOS! gigante + No que se teletransporta -->
         <div id="teleportArena" class="relative min-h-[125px] flex flex-col sm:flex-row items-center justify-center gap-4 py-2">
           <button
             id="yesBtn"
@@ -582,7 +527,7 @@
         <p id="rickTauntText" class="text-center text-xs sm:text-sm font-bold text-[#39ff14] min-h-[22px] mt-1"></p>
       </section>
 
-      <!-- ==================== PASO 2: SELECCIÓN DE DÍA CON PISTOLA DE PORTALES ==================== -->
+      <!-- ==================== PASO 2 ==================== -->
       <section id="step-2" class="step-enter hidden">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div>
@@ -592,19 +537,15 @@
             </h2>
           </div>
 
-          <!-- Ilustración SVG: Pistola de Portales disparando rayo verde hacia calendario -->
           <div class="bg-[#070b14] border-[3px] border-black rounded-2xl p-2 shadow-[4px_4px_0px_#39ff14] shrink-0">
             <svg viewBox="0 0 135 80" class="w-24 h-14 sm:w-28 sm:h-16">
-              <!-- Pistola de Portales -->
               <rect x="20" y="8" width="14" height="16" rx="5" fill="#39ff14" stroke="#000" stroke-width="2.5"/>
               <rect x="6" y="22" width="44" height="16" rx="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
               <polygon points="12,38 24,38 20,56 8,56" fill="#cbd5e1" stroke="#000" stroke-width="2.5"/>
               <circle cx="52" cy="27" r="3" fill="#39ff14" stroke="#000" stroke-width="1.5"/>
               <circle cx="52" cy="33" r="3" fill="#39ff14" stroke="#000" stroke-width="1.5"/>
-              <!-- Rayo verde interdimensional -->
               <polygon points="55,28 90,14 90,46" fill="#39ff14" opacity="0.75"/>
               <line x1="55" y1="30" x2="88" y2="30" stroke="#88e619" stroke-width="3" stroke-dasharray="5 3"/>
-              <!-- Calendario interdimensional -->
               <rect x="88" y="12" width="40" height="44" rx="6" fill="#141e33" stroke="#000" stroke-width="3"/>
               <rect x="88" y="12" width="40" height="12" rx="4" fill="#ffd60a" stroke="#000" stroke-width="2.5"/>
               <text x="108" y="44" fill="#39ff14" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">C137</text>
@@ -615,9 +556,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5" id="dayCardsGrid">
           <button type="button" onclick="selectDay('Viernes', this)" class="gadget-card p-3.5 text-left flex items-center justify-between cursor-pointer">
             <div>
-              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#00e5ff] border-2 border-black mb-1">
-                OPCIÓN A
-              </span>
+              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#00e5ff] border-2 border-black mb-1">OPCIÓN A</span>
               <span class="font-comic text-2xl font-bold block">Viernes</span>
               <span class="text-xs text-[#94a3b8]">Arranque de aventura</span>
             </div>
@@ -626,9 +565,7 @@
 
           <button type="button" onclick="selectDay('Sábado', this)" class="gadget-card p-3.5 text-left flex items-center justify-between cursor-pointer">
             <div>
-              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#39ff14] border-2 border-black mb-1">
-                OPCIÓN B
-              </span>
+              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#39ff14] border-2 border-black mb-1">OPCIÓN B</span>
               <span class="font-comic text-2xl font-bold block">Sábado</span>
               <span class="text-xs text-[#94a3b8]">Día estelar del multiverso</span>
             </div>
@@ -637,9 +574,7 @@
 
           <button type="button" onclick="selectDay('Domingo', this)" class="gadget-card p-3.5 text-left flex items-center justify-between cursor-pointer">
             <div>
-              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#ffd60a] border-2 border-black mb-1">
-                OPCIÓN C
-              </span>
+              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#ffd60a] border-2 border-black mb-1">OPCIÓN C</span>
               <span class="font-comic text-2xl font-bold block">Domingo</span>
               <span class="text-xs text-[#94a3b8]">Misión relajada</span>
             </div>
@@ -648,9 +583,7 @@
 
           <button type="button" onclick="selectDay('Cualquier día / Tú mandas', this)" class="gadget-card p-3.5 text-left flex items-center justify-between cursor-pointer">
             <div>
-              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#c084fc] border-2 border-black mb-1">
-                OPCIÓN D
-              </span>
+              <span class="gadget-badge inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#070b14] text-[#c084fc] border-2 border-black mb-1">OPCIÓN D</span>
               <span class="font-comic text-xl font-bold block leading-tight">Cualquier día / Tú mandas</span>
               <span class="text-xs text-[#94a3b8]">Portal abierto 24/7</span>
             </div>
@@ -659,16 +592,12 @@
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t-[3px] border-black">
-          <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-[#94a3b8] hover:text-[#ffd60a] py-2 px-2 cursor-pointer">
-            ← VOLVER AL PORTAL
-          </button>
-          <button type="button" onclick="validateStep2()" class="btn-portal-primary px-6 py-2.5 text-sm uppercase cursor-pointer">
-            SIGUIENTE FASE →
-          </button>
+          <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-[#94a3b8] hover:text-[#ffd60a] py-2 px-2 cursor-pointer">← VOLVER AL PORTAL</button>
+          <button type="button" onclick="validateStep2()" class="btn-portal-primary px-6 py-2.5 text-sm uppercase cursor-pointer">SIGUIENTE FASE →</button>
         </div>
       </section>
 
-      <!-- ==================== PASO 3: PLANES CON PICKLE RICK Y CAJA MEESEEKS ==================== -->
+      <!-- ==================== PASO 3 ==================== -->
       <section id="step-3" class="step-enter hidden">
         <div class="flex items-center justify-between gap-2 mb-3">
           <div>
@@ -681,40 +610,31 @@
             </p>
           </div>
 
-          <!-- Ilustraciones SVG: Pickle Rick (Pepinillo Rick) + Caja Meeseeks -->
           <div class="flex items-end gap-2 bg-[#070b14] border-[3px] border-black rounded-2xl p-2 shadow-[4px_4px_0px_#ffd60a] shrink-0">
-            <!-- Pickle Rick SVG -->
             <svg viewBox="0 0 64 90" class="w-11 h-16">
-              <!-- Cuerpo de pepinillo verde con textura -->
               <rect x="16" y="8" width="32" height="74" rx="16" fill="#4d9e27" stroke="#000" stroke-width="3.5"/>
               <circle cx="23" cy="22" r="2" fill="#2d6613"/>
               <circle cx="41" cy="64" r="2.5" fill="#2d6613"/>
               <circle cx="24" cy="70" r="2" fill="#2d6613"/>
-              <!-- Uniceja azul -->
               <path d="M21,28 Q32,24 43,28" fill="none" stroke="#9be7ff" stroke-width="4.5" stroke-linecap="round"/>
               <path d="M21,28 Q32,24 43,28" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
-              <!-- Ojos -->
               <circle cx="26" cy="35" r="5.5" fill="#fff" stroke="#000" stroke-width="2"/>
               <circle cx="38" cy="35" r="5.5" fill="#fff" stroke="#000" stroke-width="2"/>
               <circle cx="26" cy="35" r="1.5" fill="#000"/>
               <circle cx="38" cy="35" r="1.5" fill="#000"/>
-              <!-- Boca gritando "¡Soy Pepinillo Rick!" -->
               <ellipse cx="32" cy="50" rx="8" ry="6" fill="#7f1d1d" stroke="#000" stroke-width="2"/>
               <rect x="27" y="45" width="10" height="2.5" fill="#fff"/>
             </svg>
 
-            <!-- Caja Meeseeks SVG -->
             <svg viewBox="0 0 64 70" class="w-11 h-12">
               <rect x="8" y="14" width="48" height="48" rx="8" fill="#38bdf8" stroke="#000" stroke-width="3.5"/>
               <rect x="14" y="20" width="36" height="36" rx="4" fill="#0284c7" stroke="#000" stroke-width="2"/>
-              <!-- Botón rojo central -->
               <circle cx="32" cy="38" r="10" fill="#ef4444" stroke="#000" stroke-width="3"/>
               <circle cx="29" cy="35" r="2.5" fill="#fca5a5"/>
             </svg>
           </div>
         </div>
 
-        <!-- Lista de planes -->
         <div class="space-y-2.5 mb-4" id="plansList">
           <button type="button" onclick="togglePlan('Tacos / Comida interdimensional', this)" class="gadget-card w-full p-3 flex items-center justify-between text-left cursor-pointer">
             <div class="flex items-center gap-3">
@@ -772,7 +692,6 @@
           </button>
         </div>
 
-        <!-- Idea personalizada -->
         <div class="mb-5">
           <label for="customPlanInput" class="block text-xs font-bold text-[#39ff14] uppercase mb-1.5">
             ¿Tienes otra idea? Escríbela aquí:
@@ -786,33 +705,23 @@
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t-[3px] border-black">
-          <button type="button" onclick="goToStep(2)" class="text-xs font-bold text-[#94a3b8] hover:text-[#ffd60a] py-2 px-2 cursor-pointer">
-            ← VOLVER
-          </button>
-          <button type="button" onclick="validateStep3()" class="btn-portal-primary px-6 py-2.5 text-sm uppercase cursor-pointer">
-            SIGUIENTE FASE →
-          </button>
+          <button type="button" onclick="goToStep(2)" class="text-xs font-bold text-[#94a3b8] hover:text-[#ffd60a] py-2 px-2 cursor-pointer">← VOLVER</button>
+          <button type="button" onclick="validateStep3()" class="btn-portal-primary px-6 py-2.5 text-sm uppercase cursor-pointer">SIGUIENTE FASE →</button>
         </div>
       </section>
 
-      <!-- ==================== PASO 4: HORARIO Y NIVEL DE CAOS CON MR. MEESEEKS ==================== -->
+      <!-- ==================== PASO 4 ==================== -->
       <section id="step-4" class="step-enter hidden">
-        <!-- Mr. Meeseeks sonriendo con su globo de diálogo -->
         <div class="flex items-center gap-3 bg-[#070b14] border-[3px] border-black rounded-2xl p-3 mb-4 shadow-[4px_4px_0px_#00e5ff]">
           <svg viewBox="0 0 90 95" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0">
-            <!-- Hombros azules -->
             <path d="M22,92 L28,68 L62,68 L68,92 Z" fill="#38bdf8" stroke="#000" stroke-width="3.5"/>
-            <!-- Cabeza redonda azul Meeseeks -->
             <circle cx="45" cy="44" r="30" fill="#38bdf8" stroke="#000" stroke-width="3.5"/>
-            <!-- Pelito naranja en la coronilla -->
             <path d="M40,14 Q45,2 50,14" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
             <path d="M35,16 Q38,6 42,14" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Ojos entusiastas -->
             <circle cx="35" cy="39" r="7.5" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
             <circle cx="55" cy="39" r="7.5" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
             <circle cx="35" cy="39" r="2.2" fill="#000"/>
             <circle cx="55" cy="39" r="2.2" fill="#000"/>
-            <!-- Gran sonrisa -->
             <path d="M29,50 Q45,65 61,50" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
           </svg>
 
@@ -847,7 +756,6 @@
           </button>
         </div>
 
-        <!-- Medidor de Nivel de Caos -->
         <div class="bg-[#070b14] border-[3px] border-black rounded-2xl p-4 mb-5 shadow-[4px_4px_0px_#000]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-bold text-[#00e5ff] uppercase">2. Medidor de Caos de la Cita:</span>
@@ -873,18 +781,13 @@
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t-[3px] border-black">
-          <button type="button" onclick="goToStep(3)" class="text-xs font-bold text-[#94a3b8] hover:text-[#ffd60a] py-2 px-2 cursor-pointer">
-            ← VOLVER
-          </button>
-          <button type="button" onclick="validateStep4()" class="btn-portal-primary px-6 py-2.5 text-sm uppercase cursor-pointer">
-            GENERAR PASE OFICIAL →
-          </button>
+          <button type="button" onclick="goToStep(3)" class="text-xs font-bold text-[#94a3b8] hover:text-[#ffd60a] py-2 px-2 cursor-pointer">← VOLVER</button>
+          <button type="button" onclick="validateStep4()" class="btn-portal-primary px-6 py-2.5 text-sm uppercase cursor-pointer">GENERAR PASE OFICIAL →</button>
         </div>
       </section>
 
-      <!-- ==================== PASO 5: PASE DE ABORDAJE DEL CONSEJO DE RICKS ==================== -->
+      <!-- ==================== PASO 5: SOLO NOMBRE/APODO Y ENVÍO A TU CORREO ==================== -->
       <section id="step-5" class="step-enter hidden">
-        <!-- Pase Oficial -->
         <div class="council-pass p-4 sm:p-5 mb-5">
           <div class="flex items-start justify-between gap-3 border-b-[3px] border-black pb-3 mb-3.5">
             <div>
@@ -896,7 +799,6 @@
               </h3>
             </div>
 
-            <!-- Código QR Decorativo SVG -->
             <div class="bg-white p-1.5 rounded-lg border-[3px] border-black shadow-[3px_3px_0px_#39ff14] shrink-0">
               <svg viewBox="0 0 44 44" class="w-12 h-12">
                 <rect x="2" y="2" width="12" height="12" fill="none" stroke="#000" stroke-width="3"/>
@@ -918,7 +820,6 @@
             </div>
           </div>
 
-          <!-- Resumen de datos elegidos -->
           <div class="space-y-2 text-xs sm:text-sm">
             <div class="flex justify-between gap-2">
               <span class="text-[#94a3b8] font-bold">DÍA DE MISIÓN:</span>
@@ -940,7 +841,6 @@
 
           <div class="pass-cut-line my-4"></div>
 
-          <!-- Sello de aprobación -->
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-[#94a3b8]">DESTINO: DIMENSIÓN C-137</span>
             <span class="inline-flex items-center gap-1.5 bg-[#39ff14] text-black text-[11px] font-extrabold px-2.5 py-0.5 rounded-md border-2 border-black -rotate-2">
@@ -949,7 +849,7 @@
           </div>
         </div>
 
-        <!-- Formulario para su nombre/apodo y su correo real -->
+        <!-- Formulario simplificado: solo nombre/apodo y un botón para enviar a tu correo -->
         <form id="passEmailForm" onsubmit="handleSendPassEmail(event)" class="space-y-3 mb-3">
           <div>
             <label for="copilotName" class="block text-xs font-bold text-[#00e5ff] uppercase mb-1">
@@ -959,20 +859,7 @@
               type="text"
               id="copilotName"
               required
-              placeholder="Ej. Morty, o tu nombre..."
-              class="console-field w-full px-3.5 py-2.5 text-sm"
-            />
-          </div>
-
-          <div>
-            <label for="copilotEmail" class="block text-xs font-bold text-[#39ff14] uppercase mb-1">
-              Tu correo electrónico real (para enviarte tu pase):
-            </label>
-            <input
-              type="email"
-              id="copilotEmail"
-              required
-              placeholder="tu.correo@gmail.com"
+              placeholder="Ej. Morty, o tu nombre o apodo..."
               class="console-field w-full px-3.5 py-2.5 text-sm"
             />
           </div>
@@ -986,10 +873,8 @@
           </button>
         </form>
 
-        <!-- Alerta de confirmación de envío -->
         <div id="emailFeedbackBox" class="hidden text-xs font-bold bg-[#070b14] text-[#39ff14] p-3 border-[3px] border-[#39ff14] rounded-xl mb-3"></div>
 
-        <!-- Botones de respaldo: Abrir en App de Correo (mailto:) y Copiar para WhatsApp -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button
             type="button"
@@ -1019,20 +904,16 @@
     </div>
   </main>
 
-  <!-- Toast flotante -->
   <div id="sciFiToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#070b14] text-[#39ff14] border-[3px] border-black text-xs font-bold px-4 py-2.5 rounded-xl shadow-[4px_4px_0px_#39ff14] opacity-0 pointer-events-none transition-opacity duration-200">
     Mensaje del portal
   </div>
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN PERSONAL: PON TU CORREO AQUÍ PARA RECIBIR COPIA OCULTA (_cc)
+    // TU CORREO DESTINO (EL PASE SE ENVIARÁ AQUÍ)
     // =========================================================================
-    const MI_CORREO = ''; // Ejemplo: 'jasernap@gmail.com'
+    const MI_CORREO = 'jespserna@gmail.com'; // Cambia este correo si quieres enviarlo a otro
 
-    // =========================================================================
-    // ESTADO DE LA INVITACIÓN
-    // =========================================================================
     const dateMission = {
       day: '',
       plans: [],
@@ -1049,9 +930,6 @@
       5: 'Caos Nivel Consejo de Ricks (5/5)'
     };
 
-    // =========================================================================
-    // FONDO DE ESTRELLAS PARPADEANTES EN CANVAS
-    // =========================================================================
     const canvas = document.getElementById('spaceCanvas');
     const ctx = canvas.getContext('2d');
     let stars = [];
@@ -1089,9 +967,6 @@
     initStars();
     animateStars();
 
-    // =========================================================================
-    // EFECTOS DE SONIDO RETRO SCI-FI CON WEB AUDIO API (OPCIONAL Y CON MUTE)
-    // =========================================================================
     let sfxEnabled = true;
     let audioCtx = null;
 
@@ -1114,7 +989,6 @@
       if (sfxEnabled) playPortalBeep();
     }
 
-    // Beep de pistola de portales al avanzar de paso
     function playPortalBeep() {
       if (!sfxEnabled) return;
       try {
@@ -1136,7 +1010,6 @@
       } catch (e) {}
     }
 
-    // Sonido de teletransporte cuando huye el botón No
     function playTeleportWarpSound() {
       if (!sfxEnabled) return;
       try {
@@ -1159,9 +1032,6 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // PASO 1: BOTÓN 'NO' CON EFECTO DE TELETRANSPORTACIÓN Y FRASES DE RICK
-    // =========================================================================
     const noBtn = document.getElementById('noBtn');
     const yesBtn = document.getElementById('yesBtn');
     const rickTauntText = document.getElementById('rickTauntText');
@@ -1187,7 +1057,7 @@
       const dy = Math.round((Math.random() * 2 - 1) * rangeY);
 
       noBtn.classList.remove('warping-now');
-      void noBtn.offsetWidth; // Reiniciar animación de giro/portal
+      void noBtn.offsetWidth;
       noBtn.classList.add('warping-now');
 
       noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
@@ -1195,7 +1065,6 @@
       noBtn.textContent = phrase;
       rickTauntText.textContent = `Rick dice: "${phrase}" (Teletransporte #${warpCount})`;
 
-      // El botón ¡SÍ, VAMOS! crece cada vez más
       const growScale = Math.min(1 + warpCount * 0.06, 1.32);
       yesBtn.style.transform = `scale(${growScale})`;
     }
@@ -1204,9 +1073,6 @@
     noBtn.addEventListener('touchstart', warpNoButton, { passive: false });
     noBtn.addEventListener('click', warpNoButton);
 
-    // =========================================================================
-    // NAVEGACIÓN ENTRE LOS 5 PASOS
-    // =========================================================================
     function goToStep(stepNum) {
       playPortalBeep();
 
@@ -1250,9 +1116,6 @@
       }, 2400);
     }
 
-    // =========================================================================
-    // PASO 2: SELECCIÓN DE DÍA
-    // =========================================================================
     function selectDay(dayValue, btn) {
       playPortalBeep();
       dateMission.day = dayValue;
@@ -1268,9 +1131,6 @@
       goToStep(3);
     }
 
-    // =========================================================================
-    // PASO 3: PLANES (SELECCIÓN MÚLTIPLE + IDEA PROPIA)
-    // =========================================================================
     function togglePlan(planName, btn) {
       playPortalBeep();
       const idx = dateMission.plans.indexOf(planName);
@@ -1292,9 +1152,6 @@
       goToStep(4);
     }
 
-    // =========================================================================
-    // PASO 4: HORARIO Y NIVEL DE CAOS
-    // =========================================================================
     function selectTime(timeVal, btn) {
       playPortalBeep();
       dateMission.time = timeVal;
@@ -1316,9 +1173,6 @@
       goToStep(5);
     }
 
-    // =========================================================================
-    // PASO 5: PASE OFICIAL, EXPLOSIÓN VERDE, FORMSUBMIT, MAILTO Y WHATSAPP
-    // =========================================================================
     function getCombinedPlans() {
       const items = [...dateMission.plans];
       if (dateMission.customPlan) items.push(dateMission.customPlan);
@@ -1358,7 +1212,7 @@
     }
 
     function buildFormattedSummary(name) {
-      const who = name ? `Copiloto: ${name}\n` : '';
+      const who = name ? `Nombre / Apodo: ${name}\n` : '';
       return (
         `PASE DE ABORDAJE INTERDIMENSIONAL — DIMENSIÓN C-137\n\n` +
         who +
@@ -1373,44 +1227,41 @@
     async function handleSendPassEmail(e) {
       e.preventDefault();
       const nameVal = document.getElementById('copilotName').value.trim();
-      const emailVal = document.getElementById('copilotEmail').value.trim();
       const submitBtn = document.getElementById('submitEmailBtn');
       const feedbackBox = document.getElementById('emailFeedbackBox');
 
-      if (!nameVal || !emailVal) {
-        showToast('Escribe tu nombre y tu correo electrónico real');
+      if (!nameVal) {
+        showToast('Escribe tu nombre o apodo');
+        return;
+      }
+
+      if (!MI_CORREO || MI_CORREO.trim() === '') {
+        showToast('Configura MI_CORREO en el código primero');
         return;
       }
 
       playPortalBeep();
       submitBtn.disabled = true;
-      submitBtn.textContent = 'ENVIANDO PASE POR EL PORTAL...';
+      submitBtn.textContent = 'ENVIANDO A TU CORREO...';
       launchPortalExplosion();
 
       const payload = {
         _subject: `Pase Interdimensional C-137 — ${nameVal} (${dateMission.day})`,
         _template: 'table',
         _captcha: 'false',
-        _replyto: emailVal,
-        Copiloto: nameVal,
-        Correo: emailVal,
+        Nombre_o_Apodo: nameVal,
         Dia_Elegido: dateMission.day,
         Plan_De_Cita: getCombinedPlans(),
         Horario: dateMission.time,
         Nivel_De_Caos: dateMission.chaos
       };
 
-      // Copia oculta automática si MI_CORREO está configurado
-      if (MI_CORREO && MI_CORREO.trim() !== '') {
-        payload._cc = MI_CORREO.trim();
-      }
-
       try {
         if (window.location.protocol === 'file:') {
           throw new Error('Modo archivo local');
         }
 
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(emailVal)}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(MI_CORREO.trim())}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -1421,12 +1272,12 @@
 
         if (!res.ok) throw new Error('Error en FormSubmit');
 
-        feedbackBox.textContent = `¡Listo, ${nameVal}! Tu pase se envió a ${emailVal} (revisa Spam/Promociones si es la primera vez).`;
+        feedbackBox.textContent = `¡Listo! Se envió el pase de ${nameVal} a tu correo (${MI_CORREO.trim()}).`;
         feedbackBox.classList.remove('hidden');
-        showToast('¡Pase enviado a tu correo!');
+        showToast('¡Enviado a tu correo!');
       } catch (err) {
         openMailtoBackup();
-        feedbackBox.textContent = `Se abrió tu app de correo con el pase listo para ${emailVal}.`;
+        feedbackBox.textContent = `Se abrió tu app de correo dirigida a ${MI_CORREO.trim()} con el pase de ${nameVal}.`;
         feedbackBox.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
@@ -1435,12 +1286,10 @@
     }
 
     function openMailtoBackup() {
-      const nameVal = document.getElementById('copilotName').value.trim() || 'Copiloto C-137';
-      const emailVal = document.getElementById('copilotEmail').value.trim();
+      const nameVal = document.getElementById('copilotName').value.trim() || 'Invitado C-137';
       const subject = encodeURIComponent(`Pase Interdimensional C-137 — ${nameVal}`);
       const body = encodeURIComponent(buildFormattedSummary(nameVal));
-      const ccQuery = MI_CORREO && MI_CORREO.trim() !== '' ? `?cc=${encodeURIComponent(MI_CORREO.trim())}&` : '?';
-      window.location.href = `mailto:${encodeURIComponent(emailVal)}${ccQuery}subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${encodeURIComponent(MI_CORREO.trim())}?subject=${subject}&body=${body}`;
     }
 
     function copySummaryWhatsApp() {
